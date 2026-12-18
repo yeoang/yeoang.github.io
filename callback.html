@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>테슬라 워치 로그인</title>
+<body style="font-family:sans-serif;padding:24px">
+<h3>테슬라 워치</h3>
+<p id="msg">이 페이지는 테슬라 워치 앱 로그인용이에요.</p>
+<p><a id="btn" style="display:none;padding:12px 20px;background:#3e7bfa;color:#fff;border-radius:8px;text-decoration:none">앱으로 돌아가기</a></p>
+<script>
+  // 브라우저로 로그인했을 때: 받은 값을 그대로 앱(teslawatch://auth)으로 넘긴다. 아무 데도 저장하지 않는다.
+  var q = new URLSearchParams(location.search);
+  if (q.get('code') || q.get('error')) {
+    var btn = document.getElementById('btn');
+    btn.href = 'teslawatch://auth' + location.search;
+    btn.style.display = 'inline-block';
+    document.getElementById('msg').textContent = '아래 버튼을 눌러 앱으로 돌아가세요.';
+  }
+</script>
+</body>
+</html>
